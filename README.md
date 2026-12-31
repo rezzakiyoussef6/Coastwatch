@@ -20,6 +20,12 @@ GeoJSON, and forecast generation.
 The GitHub Pages deployment publishes `docs/` at the repository Pages URL.
 Use GitHub Issues to report UI, data-quality, or accessibility problems.
 
+Prototype dashboard: https://rezzakiyoussef6.github.io/Coastwatch/
+
+This is a research/demo prototype, not a certified environmental monitoring
+service. Demo telemetry and approximate coordinates must not be treated as
+operational observations.
+
 For the full dependency environment:
 
 ```sh

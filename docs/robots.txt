@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rezzakiyoussef6.github.io/Coastwatch/sitemap.xml
