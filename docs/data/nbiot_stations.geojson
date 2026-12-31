@@ -20,7 +20,7 @@
         "id": "zenata",
         "name": "Zenata",
         "turbidity_ntu": 5.91,
-        "qc_flag": "REGIME_CHANGE"
+        "qc_flag": "PASS"
       }
     },
     {
@@ -36,7 +36,7 @@
         "id": "dar-bouazza",
         "name": "Dar Bouazza",
         "turbidity_ntu": 3.689,
-        "qc_flag": "REGIME_CHANGE"
+        "qc_flag": "PASS"
       }
     },
     {
@@ -52,7 +52,7 @@
         "id": "el-maleh-mouth",
         "name": "El Maleh mouth",
         "turbidity_ntu": 8.874,
-        "qc_flag": "REGIME_CHANGE"
+        "qc_flag": "PASS"
       }
     },
     {
@@ -68,7 +68,7 @@
         "id": "hassar-mouth",
         "name": "Hassar mouth",
         "turbidity_ntu": 12.755,
-        "qc_flag": "REGIME_CHANGE"
+        "qc_flag": "PASS"
       }
     },
     {
@@ -84,7 +84,7 @@
         "id": "nfifikh-mouth",
         "name": "Nfifikh mouth",
         "turbidity_ntu": 7.074,
-        "qc_flag": "REGIME_CHANGE"
+        "qc_flag": "PASS"
       }
     }
   ]

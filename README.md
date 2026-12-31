@@ -15,6 +15,11 @@ Open `http://localhost:8000`. The demo creates 125 deterministic prototype
 readings only when `data/sensor_packets.csv` is empty, then runs core QA/QC,
 GeoJSON, and forecast generation.
 
+## Public feedback
+
+The GitHub Pages deployment publishes `docs/` at the repository Pages URL.
+Use GitHub Issues to report UI, data-quality, or accessibility problems.
+
 For the full dependency environment:
 
 ```sh

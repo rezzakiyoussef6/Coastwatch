@@ -50,7 +50,7 @@ def ioos_qc_flags(values, metric):
 def statistical_flags(values):
     cleaned = [value for value in values if value is not None]
     if len(cleaned) < 8:
-        return [1] * len(values)
+        return [0] * len(values)
     try:
         from pyod.models.iforest import IForest
         import numpy as np
@@ -61,13 +61,13 @@ def statistical_flags(values):
         iter_flags = iter(clean_flags)
         return [int(next(iter_flags)) if value is not None else 1 for value in values]
     except Exception:
-        return [1] * len(values)
+        return [0] * len(values)
 
 
 def matrix_profile_flags(values, m=3):
     finite = [value for value in values if value is not None]
     if len(finite) < m * 2:
-        return [1] * len(values)
+        return [0] * len(values)
     try:
         import numpy as np
         import stumpy
@@ -80,7 +80,7 @@ def matrix_profile_flags(values, m=3):
         iter_flags = iter(finite_flags)
         return [int(next(iter_flags)) if value is not None else 1 for value in values]
     except Exception:
-        return [1] * len(values)
+        return [0] * len(values)
 
 
 def run(root: Path = ROOT) -> dict:
@@ -130,9 +130,9 @@ def run(root: Path = ROOT) -> dict:
                 except ValueError:
                     index = 0
             else:
-                gross = [1]
-                pyod = [1]
-                profile = [1]
+                gross = [0]
+                pyod = [0]
+                profile = [0]
                 index = 0
 
             gross_flag = gross[index] if index < len(gross) else 1

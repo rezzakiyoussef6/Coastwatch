@@ -5,9 +5,14 @@ import unittest
 from pathlib import Path
 
 from src.run_demo import seed_demo_data
+from src.run_qaqc import statistical_flags, matrix_profile_flags
 
 
 class DemoTests(unittest.TestCase):
+    def test_optional_anomaly_checks_fail_neutral(self) -> None:
+        self.assertEqual(statistical_flags([1.0] * 3), [0, 0, 0])
+        self.assertEqual(matrix_profile_flags([1.0] * 3), [0, 0, 0])
+
     def test_seed_creates_125_rows_once(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
