@@ -33,13 +33,10 @@ def ioos_qc_flags(values, metric):
     """Use official ioos_qc when available; otherwise return neutral masks."""
     try:
         from ioos_qc.qartod import (
-            flat_line_test,
             gross_range_test,
-            rate_of_change_test,
-            spike_test,
         )
     except ImportError:
-        return [1] * len(values)
+        return [0] * len(values)
 
     low, high = METRIC_RULES[metric]
     padded = [float("nan") if value is None else value for value in values]
@@ -47,7 +44,7 @@ def ioos_qc_flags(values, metric):
         gross = gross_range_test(padded, fail_span=(low, high))
         return [int(flag) for flag in gross]
     except (TypeError, ValueError, AttributeError):
-        return [1] * len(values)
+        return [0] * len(values)
 
 
 def statistical_flags(values):

@@ -19,8 +19,8 @@
       "properties": {
         "id": "zenata",
         "name": "Zenata",
-        "turbidity_ntu": null,
-        "qc_flag": "NO_DATA"
+        "turbidity_ntu": 5.91,
+        "qc_flag": "REGIME_CHANGE"
       }
     },
     {
@@ -35,8 +35,8 @@
       "properties": {
         "id": "dar-bouazza",
         "name": "Dar Bouazza",
-        "turbidity_ntu": null,
-        "qc_flag": "NO_DATA"
+        "turbidity_ntu": 3.689,
+        "qc_flag": "REGIME_CHANGE"
       }
     },
     {
@@ -51,8 +51,8 @@
       "properties": {
         "id": "el-maleh-mouth",
         "name": "El Maleh mouth",
-        "turbidity_ntu": null,
-        "qc_flag": "NO_DATA"
+        "turbidity_ntu": 8.874,
+        "qc_flag": "REGIME_CHANGE"
       }
     },
     {
@@ -67,8 +67,8 @@
       "properties": {
         "id": "hassar-mouth",
         "name": "Hassar mouth",
-        "turbidity_ntu": null,
-        "qc_flag": "NO_DATA"
+        "turbidity_ntu": 12.755,
+        "qc_flag": "REGIME_CHANGE"
       }
     },
     {
@@ -83,8 +83,8 @@
       "properties": {
         "id": "nfifikh-mouth",
         "name": "Nfifikh mouth",
-        "turbidity_ntu": null,
-        "qc_flag": "NO_DATA"
+        "turbidity_ntu": 7.074,
+        "qc_flag": "REGIME_CHANGE"
       }
     }
   ]

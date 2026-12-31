@@ -1,22 +1,27 @@
 # CoastWatch Casablanca
 
-Lightweight coastal monitoring baseline for five Casablanca–Mohammedia
-stations. The core pipeline uses only the Python standard library and writes
-the GeoJSON and JSON contracts consumed by later integrations.
+Prototype dashboard for five Casablanca–Mohammedia coastal stations.
 
-## Getting started
+## Run the prototype
 
-Use Python 3.11 or 3.12. With Conda:
+Use Python 3.11 or 3.12:
+
+```sh
+python src/run_demo.py
+python -m http.server 8000 --directory docs
+```
+
+Open `http://localhost:8000`. The demo creates 125 deterministic prototype
+readings only when `data/sensor_packets.csv` is empty, then runs core QA/QC,
+GeoJSON, and forecast generation.
+
+For the full dependency environment:
 
 ```sh
 conda env create -f environment.yml
 conda activate coastwatch
 python -m unittest discover -s tests
-python src/run_pipeline.py
 ```
-
-Or run the pipeline directly with Python; there are no runtime pip
-dependencies in the core baseline.
 
 ## Data contracts
 

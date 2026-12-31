@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-31T13:02:51.510214+00:00",
+  "generated_at": "2026-12-31T13:45:34.992169+00:00",
   "crs": "EPSG:4326",
   "station_count": 5,
-  "reporting_count": 0,
-  "status": "UNKNOWN",
+  "reporting_count": 5,
+  "status": "DANGER",
   "quality": {
-    "valid_packet_count": 0,
+    "valid_packet_count": 125,
     "qartod": "not_configured",
     "dropout_rate": null
   },
@@ -13,49 +13,74 @@
     {
       "id": "zenata",
       "name": "Zenata",
-      "status": "UNKNOWN",
-      "latest_observation": null
+      "status": "SAFE",
+      "latest_observation": {
+        "timestamp": "2026-12-31T13:43:00+00:00",
+        "turbidity_ntu": 5.91,
+        "salinity_psu": 35.842,
+        "ph": 7.927
+      }
     },
     {
       "id": "dar-bouazza",
       "name": "Dar Bouazza",
-      "status": "UNKNOWN",
-      "latest_observation": null
+      "status": "SAFE",
+      "latest_observation": {
+        "timestamp": "2026-12-31T13:43:00+00:00",
+        "turbidity_ntu": 3.689,
+        "salinity_psu": 36.316,
+        "ph": 8.003
+      }
     },
     {
       "id": "el-maleh-mouth",
       "name": "El Maleh mouth",
-      "status": "UNKNOWN",
-      "latest_observation": null
+      "status": "SAFE",
+      "latest_observation": {
+        "timestamp": "2026-12-31T13:43:00+00:00",
+        "turbidity_ntu": 8.874,
+        "salinity_psu": 35.227,
+        "ph": 7.538
+      }
     },
     {
       "id": "hassar-mouth",
       "name": "Hassar mouth",
-      "status": "UNKNOWN",
-      "latest_observation": null
+      "status": "DANGER",
+      "latest_observation": {
+        "timestamp": "2026-12-31T13:43:00+00:00",
+        "turbidity_ntu": 12.755,
+        "salinity_psu": 35.109,
+        "ph": 7.325
+      }
     },
     {
       "id": "nfifikh-mouth",
       "name": "Nfifikh mouth",
-      "status": "UNKNOWN",
-      "latest_observation": null
+      "status": "SAFE",
+      "latest_observation": {
+        "timestamp": "2026-12-31T13:43:00+00:00",
+        "turbidity_ntu": 7.074,
+        "salinity_psu": 35.919,
+        "ph": 7.781
+      }
     }
   ],
   "forecasts": {
     "turbidity_ntu": {
-      "p10": null,
-      "p50": null,
-      "p90": null
+      "p10": -5.553815961901476,
+      "p50": 0.9346993006993021,
+      "p90": 7.42321456330008
     },
     "salinity_psu": {
-      "p10": null,
-      "p50": null,
-      "p90": null
+      "p10": 33.83924727272727,
+      "p50": 36.15304195804195,
+      "p90": 38.466836643356636
     },
     "ph": {
-      "p10": null,
-      "p50": null,
-      "p90": null
+      "p10": 7.194809454545455,
+      "p50": 7.686762237762238,
+      "p90": 8.178715020979022
     }
   },
   "forecast": {

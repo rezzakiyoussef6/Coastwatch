@@ -29,6 +29,11 @@ ALERT_FIELDS = (
     "qc_flag",
 )
 METRICS = ("turbidity_ntu", "salinity_psu", "ph")
+THRESHOLDS = {
+    "turbidity_ntu": (0.0, 10.0),
+    "salinity_psu": (30.0, 40.0),
+    "ph": (7.0, 8.5),
+}
 
 
 def ensure_csv(path: Path, fields: tuple[str, ...]) -> None:
@@ -96,9 +101,21 @@ def run(root: Path) -> None:
 
     features = []
     station_summaries = []
+    overall_status = "SAFE"
     for station in stations:
         observation = latest.get(station["id"])
         status = "UNKNOWN"
+        if observation:
+            violations = []
+            for metric, (low, high) in THRESHOLDS.items():
+                value = observation.get(metric)
+                if value is not None and not low <= value <= high:
+                    violations.append(metric)
+            status = "DANGER" if violations else "SAFE"
+            if status == "DANGER":
+                overall_status = "DANGER"
+            elif status == "SAFE" and overall_status == "UNKNOWN":
+                overall_status = "SAFE"
         properties = {
             "id": station["id"],
             "name": station["name"],
@@ -131,7 +148,7 @@ def run(root: Path) -> None:
         "crs": config.get("crs", "EPSG:4326"),
         "station_count": len(stations),
         "reporting_count": len(latest),
-        "status": "UNKNOWN",
+        "status": overall_status,
         "quality": {
             "valid_packet_count": valid_packet_count,
             "qartod": "not_configured",
