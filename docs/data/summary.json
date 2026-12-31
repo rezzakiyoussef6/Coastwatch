@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-31T12:47:12.550844+00:00",
+  "crs": "EPSG:4326",
+  "station_count": 5,
+  "reporting_count": 0,
+  "status": "UNKNOWN",
+  "quality": {
+    "valid_packet_count": 0,
+    "qartod": "not_configured",
+    "dropout_rate": null
+  },
+  "stations": [
+    {
+      "id": "zenata",
+      "name": "Zenata",
+      "status": "UNKNOWN",
+      "latest_observation": null
+    },
+    {
+      "id": "dar-bouazza",
+      "name": "Dar Bouazza",
+      "status": "UNKNOWN",
+      "latest_observation": null
+    },
+    {
+      "id": "el-maleh-mouth",
+      "name": "El Maleh mouth",
+      "status": "UNKNOWN",
+      "latest_observation": null
+    },
+    {
+      "id": "hassar-mouth",
+      "name": "Hassar mouth",
+      "status": "UNKNOWN",
+      "latest_observation": null
+    },
+    {
+      "id": "nfifikh-mouth",
+      "name": "Nfifikh mouth",
+      "status": "UNKNOWN",
+      "latest_observation": null
+    }
+  ],
+  "forecasts": {
+    "turbidity_ntu": {
+      "p10": null,
+      "p50": null,
+      "p90": null
+    },
+    "salinity_psu": {
+      "p10": null,
+      "p50": null,
+      "p90": null
+    },
+    "ph": {
+      "p10": null,
+      "p50": null,
+      "p90": null
+    }
+  }
+}

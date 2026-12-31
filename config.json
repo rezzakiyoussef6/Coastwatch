@@ -1,0 +1,41 @@
+{
+  "project": "CoastWatch Casablanca",
+  "crs": "EPSG:4326",
+  "stations": [
+    {
+      "id": "zenata",
+      "name": "Zenata",
+      "latitude": 33.714,
+      "longitude": -7.354,
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "dar-bouazza",
+      "name": "Dar Bouazza",
+      "latitude": 33.529,
+      "longitude": -7.831,
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "el-maleh-mouth",
+      "name": "El Maleh mouth",
+      "latitude": 33.704,
+      "longitude": -7.382,
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "hassar-mouth",
+      "name": "Hassar mouth",
+      "latitude": 33.719,
+      "longitude": -7.345,
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "nfifikh-mouth",
+      "name": "Nfifikh mouth",
+      "latitude": 33.735,
+      "longitude": -7.318,
+      "coordinate_status": "approximate"
+    }
+  ]
+}

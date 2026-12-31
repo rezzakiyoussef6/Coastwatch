@@ -1,0 +1,86 @@
+{
+  "type": "FeatureCollection",
+  "name": "CoastWatch Casablanca",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.354,
+          33.714
+        ]
+      },
+      "properties": {
+        "id": "zenata",
+        "name": "Zenata",
+        "status": "UNKNOWN",
+        "coordinate_status": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.831,
+          33.529
+        ]
+      },
+      "properties": {
+        "id": "dar-bouazza",
+        "name": "Dar Bouazza",
+        "status": "UNKNOWN",
+        "coordinate_status": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.382,
+          33.704
+        ]
+      },
+      "properties": {
+        "id": "el-maleh-mouth",
+        "name": "El Maleh mouth",
+        "status": "UNKNOWN",
+        "coordinate_status": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.345,
+          33.719
+        ]
+      },
+      "properties": {
+        "id": "hassar-mouth",
+        "name": "Hassar mouth",
+        "status": "UNKNOWN",
+        "coordinate_status": "approximate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.318,
+          33.735
+        ]
+      },
+      "properties": {
+        "id": "nfifikh-mouth",
+        "name": "Nfifikh mouth",
+        "status": "UNKNOWN",
+        "coordinate_status": "approximate"
+      }
+    }
+  ]
+}
