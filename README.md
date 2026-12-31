@@ -61,3 +61,7 @@ credentials in `.env` (see `.env.example`); `.env` is ignored by Git.
 Third-party repositories and their planned roles/licenses are recorded in
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The listed projects are
 not vendored or imported by this baseline.
+
+Project handoff and contributor prompts are documented in
+[`docs/project-continuity.md`](docs/project-continuity.md) and
+[`docs/copilot-wiring-prompt.md`](docs/copilot-wiring-prompt.md).
