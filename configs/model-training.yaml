@@ -1,0 +1,9 @@
+training:
+  seed: 2026
+  data: data/sensor_packets.csv
+  target: turbidity_ntu
+  validation: station_holdout
+  export: docs/data/model_predictions.json
+  allowed_frameworks:
+    - pytorch
+    - pytorch-lightning
