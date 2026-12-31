@@ -1,6 +1,11 @@
 {
   "type": "FeatureCollection",
-  "name": "CoastWatch Casablanca",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:4326"
+    }
+  },
   "features": [
     {
       "type": "Feature",
@@ -14,8 +19,8 @@
       "properties": {
         "id": "zenata",
         "name": "Zenata",
-        "status": "UNKNOWN",
-        "coordinate_status": "approximate"
+        "turbidity_ntu": null,
+        "qc_flag": "NO_DATA"
       }
     },
     {
@@ -30,8 +35,8 @@
       "properties": {
         "id": "dar-bouazza",
         "name": "Dar Bouazza",
-        "status": "UNKNOWN",
-        "coordinate_status": "approximate"
+        "turbidity_ntu": null,
+        "qc_flag": "NO_DATA"
       }
     },
     {
@@ -46,8 +51,8 @@
       "properties": {
         "id": "el-maleh-mouth",
         "name": "El Maleh mouth",
-        "status": "UNKNOWN",
-        "coordinate_status": "approximate"
+        "turbidity_ntu": null,
+        "qc_flag": "NO_DATA"
       }
     },
     {
@@ -62,8 +67,8 @@
       "properties": {
         "id": "hassar-mouth",
         "name": "Hassar mouth",
-        "status": "UNKNOWN",
-        "coordinate_status": "approximate"
+        "turbidity_ntu": null,
+        "qc_flag": "NO_DATA"
       }
     },
     {
@@ -78,8 +83,8 @@
       "properties": {
         "id": "nfifikh-mouth",
         "name": "Nfifikh mouth",
-        "status": "UNKNOWN",
-        "coordinate_status": "approximate"
+        "turbidity_ntu": null,
+        "qc_flag": "NO_DATA"
       }
     }
   ]

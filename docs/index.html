@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoastWatch Casablanca</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <script src="vendor/leaflet.js"></script>
+  <script src="vendor/chart.umd.js"></script>
+  <style>
+    :root { color-scheme: dark; --bg:#07111f; --panel:#102238; --accent:#29b6f6; --danger:#ef5350; --safe:#66bb6a; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:#edf7ff; }
+    header { padding:1rem 1.25rem; border-bottom:1px solid #24405c; }
+    h1 { margin:0; font-size:1.25rem; }
+    main { display:grid; grid-template-columns:minmax(280px,1.4fr) minmax(280px,1fr); gap:1rem; padding:1rem; }
+    .panel { background:var(--panel); border:1px solid #24405c; border-radius:.5rem; padding:.75rem; }
+    #map { height:430px; border-radius:.35rem; }
+    .gauges { display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; margin-bottom:1rem; }
+    .gauge { text-align:center; background:#0b1a2b; border-radius:.35rem; padding:.75rem; }
+    .gauge strong { display:block; font-size:1.5rem; color:var(--accent); }
+    #forecast { max-height:360px; }
+    @media(max-width:800px){ main { grid-template-columns:1fr; } .gauges { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header><h1>CoastWatch Casablanca</h1></header>
+  <main>
+    <section class="panel" aria-label="Station map">
+      <div id="map"></div>
+    </section>
+    <section class="panel">
+      <div class="gauges">
+        <div class="gauge"><span>Stations</span><strong id="stationCount">-</strong></div>
+        <div class="gauge"><span>Reporting</span><strong id="reportingCount">-</strong></div>
+        <div class="gauge"><span>Status</span><strong id="statusText">UNKNOWN</strong></div>
+      </div>
+      <canvas id="forecast" aria-label="Forecast quantiles"></canvas>
+    </section>
+  </main>
+  <script>
+    const map = L.map("map", { attributionControl: false }).setView([33.62, -7.48], 10);
+
+    Promise.all([
+      fetch("data/nbiot_stations.geojson").then(r => r.json()),
+      fetch("data/summary.json").then(r => r.json())
+    ]).then(([stations, summary]) => {
+      document.getElementById("stationCount").textContent = summary.station_count ?? stations.features.length;
+      document.getElementById("reportingCount").textContent = summary.reporting_count ?? 0;
+      document.getElementById("statusText").textContent = summary.status ?? "UNKNOWN";
+
+      L.geoJSON(stations, {
+        pointToLayer(feature, latlng) {
+          const danger = feature.properties.status === "DANGER";
+          return L.circleMarker(latlng, {
+            radius:8, color:"#fff", weight:1,
+            fillColor: danger ? "#ef5350" : "#66bb6a", fillOpacity:.9
+          });
+        },
+        onEachFeature(feature, layer) {
+          const p = feature.properties;
+          const observation = p.latest_observation;
+          layer.bindPopup(`<b>${p.name}</b><br>Status: ${p.status}<br>${observation ? "Latest: " + observation.timestamp : "No telemetry"}`);
+        }
+      }).addTo(map);
+
+      const forecasts = summary.forecasts || {};
+      const metrics = ["turbidity_ntu", "salinity_psu", "ph"];
+      const labels = ["p10", "p50", "p90"];
+      new Chart(document.getElementById("forecast"), {
+        type:"bar",
+        data:{
+          labels:metrics,
+          datasets:labels.map((quantile, index) => ({
+            label:quantile,
+            data:metrics.map(metric => forecasts[metric]?.[quantile] ?? null),
+            backgroundColor:["#90caf9","#29b6f6","#1565c0"][index]
+          }))
+        },
+        options:{
+          responsive:true,
+          plugins:{legend:{labels:{color:"#edf7ff"}}},
+          scales:{
+            x:{ticks:{color:"#edf7ff"},grid:{color:"#24405c"}},
+            y:{ticks:{color:"#edf7ff"},grid:{color:"#24405c"}}
+          }
+        }
+      });
+    }).catch(error => {
+      console.error(error);
+      document.getElementById("statusText").textContent = "DATA ERROR";
+    });
+  </script>
+</body>
+</html>

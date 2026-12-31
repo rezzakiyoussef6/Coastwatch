@@ -26,7 +26,7 @@ jobs:
         run: python src/run_pipeline.py
       - name: Verify no PyQGIS imports on main
         run: |
-          if grep -RInE '(^|[[:space:]])(from|import)[[:space:]]+(qgis|PyQt)(\.|[[:space:]]|$)' src; then
+          if grep -RInE '(^|[[:space:]]*)(import[[:space:]]+qgis|from[[:space:]]+qgis|import[[:space:]]+[P]yQt|from[[:space:]]+[P]yQt)' src docs --include='*.py' --include='*.js' --include='*.html'; then
             echo "PyQGIS/PyQt imports are not allowed on main"
             exit 1
           fi

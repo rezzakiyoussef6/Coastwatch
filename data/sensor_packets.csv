@@ -1,1 +1,1 @@
-timestamp,station,lat,lon,turbidity_ntu,salinity_psu,ph,source
+timestamp,station,lat,lon,turbidity_ntu,salinity_psu,ph,source,qc_flag

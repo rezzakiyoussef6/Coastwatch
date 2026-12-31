@@ -1,0 +1,40 @@
+name: CoastWatch CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-license:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          environment-file: environment.yml
+          python-version: ${{ matrix.python-version }}
+          activate-environment: coastwatch
+          channels: conda-forge
+      - name: Run tests
+        shell: bash -l {0}
+        run: python -m unittest discover -s tests -v
+      - name: Generate core contracts
+        shell: bash -l {0}
+        run: python src/run_pipeline.py
+      - name: Fail on GPL/PyQt imports outside isolated branch
+        shell: bash
+        run: |
+          if grep -RInE '(^|[[:space:]]*)(import[[:space:]]+qgis|from[[:space:]]+qgis|import[[:space:]]+[P]yQt|from[[:space:]]+[P]yQt)' \
+            src docs --include='*.py' --include='*.js' --include='*.html'; then
+            echo "::error::GPL-2.0+ qgis/PyQt code leaked into main"
+            exit 1
+          fi

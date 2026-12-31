@@ -34,6 +34,13 @@ artifact before adoption or redistribution.
 | [deepmancer/timeseries-anomaly-detection](https://github.com/deepmancer/timeseries-anomaly-detection) | Anomaly detection reference | MIT |
 | [sktime/sktime](https://github.com/sktime/sktime) | Time-series ML utilities | BSD-3-Clause |
 
+## Bundled browser assets
+
+| Asset | Planned or bundled version | License |
+|---|---|---|
+| [Leaflet](https://leafletjs.com/) | 1.7.1 package bundle | BSD-2-Clause |
+| [Chart.js](https://www.chartjs.org/) | 3.9.1 package bundle | MIT |
+
 Before bundling JavaScript or distributing models, preserve each upstream
 license and applicable model/data terms in the relevant distribution. Do not
 commit model weights, caches, credentials, or raw telemetry.

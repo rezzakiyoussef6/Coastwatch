@@ -3,3 +3,15 @@ channels:
   - conda-forge
 dependencies:
   - python=3.12
+  - pandas
+  - numpy
+  - geopandas
+  - pykrige
+  - pyod
+  - stumpy
+  - pip
+  - pip:
+      - paho-mqtt
+      - huaweicloud-iot-device-sdk-python
+      - huaweicloud-sdk-python-v3
+      - ioos_qc

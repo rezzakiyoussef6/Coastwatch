@@ -1,6 +1,15 @@
 .env
 .env.*
 !.env.example
+*.ckpt
+hf_cache/
+*.pt
+*.pth
+data/raw/
+data/*.log
+logs/
+local_logs/
+*.log
 __pycache__/
 *.py[cod]
 .pytest_cache/
