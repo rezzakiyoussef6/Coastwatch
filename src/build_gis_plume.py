@@ -81,6 +81,14 @@ def run(root: Path = ROOT) -> dict:
             crs="EPSG:4326",
         )
         frame.to_file(geojson_path, driver="GeoJSON")
+        serialized = json.loads(frame.to_json())
+        serialized["crs"] = {
+            "type": "name",
+            "properties": {"name": "EPSG:4326"},
+        }
+        geojson_path.write_text(
+            json.dumps(serialized, indent=2) + "\n", encoding="utf-8"
+        )
     except Exception:
         geojson_path.write_text(
             json.dumps(collection, indent=2) + "\n", encoding="utf-8"
